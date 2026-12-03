@@ -3,7 +3,6 @@ import type { LegalContent } from "../pl/legal";
 export const legalEn: LegalContent = {
   terms: {
     title: "Terms of Service",
-    subtitle: "Speed Queen Kraków — Self-Service Laundry",
     intro:
       "Before using the laundry service, please read the following general terms and conditions of service that are part of your laundry contract.",
     items: [

@@ -30,10 +30,7 @@ export default function TermsModal({ terms }: TermsModalProps) {
       >
         <div className="flex flex-col max-h-[85vh]">
           <div className="px-6 pt-6 pb-4 pr-14 border-b border-zinc-200">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-brand-primary">
-              {terms.subtitle}
-            </p>
-            <h2 className="mt-1 text-xl font-bold text-gray-900">
+            <h2 className="text-xl font-bold text-gray-900">
               {terms.title}
             </h2>
           </div>

@@ -1,6 +1,5 @@
 export interface LegalTermsContent {
   title: string;
-  subtitle: string;
   intro: string;
   items: string[];
   effectiveDate: string;
@@ -16,7 +15,6 @@ export interface LegalContent {
 export const legalPl: LegalContent = {
   terms: {
     title: "Regulamin",
-    subtitle: "Speed Queen Kraków — Pralnia Samoobsługowa",
     intro:
       "Przed korzystaniem z usług pralni prosimy o zapoznanie się z poniższymi, ogólnymi warunkami świadczenia usług, które są częścią umowy o pranie.",
     items: [
