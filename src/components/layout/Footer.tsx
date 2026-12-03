@@ -2,6 +2,8 @@ import { GlobalConfig } from "@/config/site-config";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Clock, CheckCircle } from "lucide-react";
 import ObfuscatedLink from "@/components/ui/ObfuscatedLink";
+import TermsModal from "@/components/modals/TermsModal";
+import type { LegalTermsContent } from "@/config/pl/legal";
 
 interface FooterProps {
   brand: typeof GlobalConfig.brand;
@@ -18,6 +20,7 @@ interface FooterProps {
     social: string;
     phoneHours: string;
   };
+  terms?: LegalTermsContent;
 }
 
 const getSocialIcon = (platform: string) => {
@@ -39,7 +42,7 @@ const getSocialIcon = (platform: string) => {
   return null;
 };
 
-export default function Footer({ brand, socials, lang, footerLabels }: FooterProps) {
+export default function Footer({ brand, socials, lang, footerLabels, terms }: FooterProps) {
   return (
     <footer className="border-t border-zinc-200 bg-zinc-50 pt-16 pb-8 text-gray-600">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -134,10 +137,18 @@ export default function Footer({ brand, socials, lang, footerLabels }: FooterPro
         </div>
 
         {/* Copyright Bar */}
-        <div className="flex items-center justify-center pt-8">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-8">
           <p className="text-xs text-gray-500">
             © {new Date().getFullYear()} {brand.name}.
           </p>
+          {terms && (
+            <>
+              <span className="text-xs text-gray-300" aria-hidden="true">
+                ·
+              </span>
+              <TermsModal terms={terms} />
+            </>
+          )}
         </div>
       </div>
     </footer>

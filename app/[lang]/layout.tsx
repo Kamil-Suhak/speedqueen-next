@@ -87,10 +87,11 @@ export default async function RootLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = (await params) as { lang: Locale };
-  const [navigation, ratings, seo] = await Promise.all([
+  const [navigation, ratings, seo, legal] = await Promise.all([
     getDictionary(lang, "navigation"),
     getLocationRatings(),
     getDictionary(lang, "seo"),
+    getDictionary(lang, "legal"),
   ]);
 
   const callNowText = lang === "en" ? "Call Now" : "Zadzwoń Teraz";
@@ -120,6 +121,7 @@ export default async function RootLayout({
           links={navigation.footerLinks}
           lang={lang}
           footerLabels={navigation.footerLabels}
+          terms={legal.terms}
         />
       </body>
     </html>
